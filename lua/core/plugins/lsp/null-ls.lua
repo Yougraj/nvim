@@ -24,18 +24,8 @@ return {
 				formatting.black,
 				diagnostics.mypy,
 				diagnostics.ruff,
-
-				--  to disable file types use
-				--  "formatting.prettier.with({disabled_filetypes: {}})" (see null-ls docs)
-				formatting.prettier.with({
-					extra_filetypes = { "svelte", "ejs" },
-				}), -- js/ts formatter
 				formatting.stylua, -- lua formatter
-				diagnostics.eslint_d.with({ -- js/ts linter
-					condition = function(utils)
-						return utils.root_has_file({ ".eslintrc.js", ".eslintrc.cjs" }) -- only enable if root has .eslintrc.js or .eslintrc.cjs
-					end,
-				}),
+				formatting.gofumpt, -- golang formatter
 			},
 			-- configure format on save
 			on_attach = function(current_client, bufnr)

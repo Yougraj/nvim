@@ -63,13 +63,13 @@ keymap.set("n", "<leader>tx", ":tabclose<CR>") -- close current tab
 keymap.set("n", "<leader>tn", ":tabn<CR>") -- go to next tab
 keymap.set("n", "<leader>tp", ":tabp<CR>") -- go to previous tab
 
--- NvimTree
+-- NeoTree
 keymap.set("n", "<C-n>", function()
-	vim.cmd("NvimTreeToggle")
+	vim.cmd("Neotree toggle")
 end)
 
 keymap.set("n", "<leader>e", function()
-	vim.cmd("NvimTreeFocus")
+	vim.cmd("Neotree")
 end)
 
 -- telescope
